@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VHS Terminal</title>
+    <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-position="top">
+    <div id="app">
+      <aside id="tabbar" aria-label="Terminal tabs">
+        <div id="tabs" role="tablist" aria-orientation="horizontal"></div>
+        <button id="new-tab" type="button" title="New terminal (Ctrl+Shift+T)">
+          <span class="plus" aria-hidden="true">+</span>
+          <span class="new-label">New terminal</span>
+        </button>
+      </aside>
+
+      <main id="terminals">
+        <div id="empty-state" hidden>
+          <div class="empty-mark" aria-hidden="true">VHS</div>
+          <h1>No terminals open</h1>
+          <p>Open a shell to get started.</p>
+          <button id="empty-new" type="button">New terminal</button>
+        </div>
+      </main>
+
+      <footer id="statusbar">
+        <span id="status-text">Starting…</span>
+        <div id="status-actions">
+          <button id="aliases-button" type="button" title="Shell aliases (Ctrl+Shift+E)">
+            Aliases
+          </button>
+          <div id="position-controls" role="group" aria-label="Tab bar position">
+            <button type="button" data-position="left" aria-pressed="false" title="Tabs on left (Ctrl+Shift+1)">
+              <svg viewBox="0 0 20 16" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="17" height="13" rx="2" />
+                <rect class="fill" x="3.5" y="3.5" width="4" height="9" rx="1" />
+              </svg>
+              <span>Left</span>
+            </button>
+            <button type="button" data-position="top" aria-pressed="true" title="Tabs on top (Ctrl+Shift+2)">
+              <svg viewBox="0 0 20 16" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="17" height="13" rx="2" />
+                <rect class="fill" x="3.5" y="3.5" width="13" height="3.5" rx="1" />
+              </svg>
+              <span>Top</span>
+            </button>
+            <button type="button" data-position="right" aria-pressed="false" title="Tabs on right (Ctrl+Shift+3)">
+              <svg viewBox="0 0 20 16" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="17" height="13" rx="2" />
+                <rect class="fill" x="12.5" y="3.5" width="4" height="9" rx="1" />
+              </svg>
+              <span>Right</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <div id="aliases-dialog" class="modal-backdrop" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="aliases-title">
+          <header class="modal-header">
+            <h2 id="aliases-title">Shell aliases</h2>
+            <p class="modal-hint">
+              Available in every new terminal. Words typed after an alias are appended to its
+              command, so <code>gts file</code> runs <code>git status file</code>.
+            </p>
+          </header>
+
+          <div id="alias-rows" class="alias-rows"></div>
+          <p id="alias-error" class="alias-error" hidden></p>
+
+          <footer class="modal-footer">
+            <button id="alias-add" type="button" class="ghost">+ Add alias</button>
+            <span id="alias-path" class="alias-path"></span>
+            <span class="spacer"></span>
+            <button id="alias-cancel" type="button">Cancel</button>
+            <button id="alias-save" type="button" class="primary">Save</button>
+          </footer>
+        </section>
+      </div>
+    </div>
+
+    <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+    <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
