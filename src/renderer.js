@@ -464,6 +464,36 @@
       theme: THEME,
     });
 
+    term.attachCustomKeyEventHandler((event) => {
+      if (event.type !== 'keydown') {
+        return true;
+      }
+
+      // Copy selection to clipboard when Enter is pressed (common terminal behavior).
+      if (event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        const selection = term.getSelection();
+        if (selection) {
+          api.writeClipboard(selection);
+          term.clearSelection();
+          return false;
+        }
+      }
+
+      // Shift+Insert pastes clipboard content.
+      if (event.key === 'Insert' && event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        api.readClipboard().then((text) => {
+          if (typeof text === 'string' && text.length > 0) {
+            term.paste(text);
+          }
+        }).catch(() => {
+          // Clipboard access can fail; ignore.
+        });
+        return false;
+      }
+
+      return true;
+    });
+
     const fit = new FitAddon();
     term.loadAddon(fit);
 

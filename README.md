@@ -49,6 +49,8 @@ during install.
 | Previous terminal        | `Ctrl+Shift+Tab`     |
 | Copy selection           | `Ctrl/Cmd+Shift+C`   |
 | Paste                    | `Ctrl/Cmd+Shift+V`   |
+| Copy selected text       | `Enter` (when text is selected) |
+| Paste (terminal-style)   | `Shift+Insert`       |
 | Select all               | `Ctrl/Cmd+Shift+A`   |
 | Clear terminal           | `Ctrl/Cmd+Shift+K`   |
 | Rename terminal          | `Ctrl/Cmd+Shift+R`   |

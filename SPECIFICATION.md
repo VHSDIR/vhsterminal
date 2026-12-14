@@ -55,6 +55,8 @@ Native Electron menu with:
 - Close Terminal: `Ctrl/Cmd+Shift+W`
 - Next / Previous: `Ctrl+Tab` / `Ctrl+Shift+Tab`
 - Copy / Paste / Select All / Clear: `Ctrl/Cmd+Shift+C/V/A/K`
+- `Enter` with text selected: copy selection to clipboard (selection cleared)
+- `Shift+Insert`: paste clipboard
 - Rename Terminal: `Ctrl/Cmd+Shift+R`
 - Split / Unsplit: `Ctrl/Cmd+Shift+D`
 - Tabs Left / Top / Right: `Ctrl/Cmd+Shift+1/2/3`
