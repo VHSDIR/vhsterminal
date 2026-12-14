@@ -128,3 +128,11 @@ Native Electron menu with:
 ## Config Files
 - `.vhs-aliases` — project-local, gitignored alias definitions (runtime data).
 - `workspace.json` in userData — persisted runtime workspace (not in repo).
+
+## Packaging
+- `electron-builder` config in `package.json`.
+- Scripts: `start`, `dist:dir`, `dist`.
+- `npm run dist` builds a single executable for the current platform:
+  Linux = AppImage (`dist/vhsterminal`), Windows = portable exe (`dist/vhsterminal.exe`).
+- Packaged files include main/preload/src/icon/font.
+- Native dependency `node-pty` is rebuilt for Electron via postinstall/rebuild.

@@ -81,8 +81,8 @@ Workspace state is stored as `workspace.json` in the Electron user-data folder.
 ## Package
 
 ```bash
-npm run dist       # installers for the current OS (electron-builder)
-npm run dist:dir   # unpacked app directory, useful for quick checks
+npm run dist      # single executable for the current platform (AppImage on Linux, portable .exe on Windows)
+npm run dist:dir  # unpacked app directory, useful for quick checks
 ```
 
-Artifacts are written to `dist/`.
+Artifacts are written to `dist/` (e.g. `dist/vhsterminal` on Linux).

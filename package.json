@@ -39,16 +39,20 @@
     },
     "linux": {
       "target": [
-        "AppImage",
-        "deb"
+        "AppImage"
       ],
+      "artifactName": "vhsterminal",
       "category": "System;TerminalEmulator"
     },
     "win": {
-      "target": "nsis"
+      "target": [
+        "portable"
+      ],
+      "artifactName": "vhsterminal.${ext}"
     },
     "mac": {
       "target": "dmg",
+      "artifactName": "vhsterminal.${ext}",
       "category": "public.app-category.developer-tools"
     }
   }
