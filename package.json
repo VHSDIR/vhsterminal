@@ -30,7 +30,7 @@
       "main.js",
       "preload.js",
       "src/**/*",
-      "build/icon.png",
+      "icon.png",
       "VCR_OSD_MONO_1.001.ttf",
       "package.json"
     ],

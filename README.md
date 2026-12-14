@@ -69,7 +69,7 @@ src/index.html       Application shell
 src/styles.css       Tab bar / layout / status bar styles
 src/renderer.js      Tab management, split panes, xterm instances, persistence
 VCR_OSD_MONO_1.001.ttf   Retro display font for the empty-state wordmark
-build/icon.png       Window and installer icon
+icon.png             Window and installer icon
 ```
 
 Sessions live in the main process; the renderer only talks to them through the

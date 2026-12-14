@@ -434,7 +434,7 @@ function createWindow() {
     minHeight: 420,
     title: 'VHS Terminal',
     backgroundColor: '#0b0d12',
-    icon: path.join(__dirname, 'build', 'icon.png'),
+    icon: path.join(__dirname, 'icon.png'),
     show: false,
     autoHideMenuBar: !isMac,
     webPreferences: {
